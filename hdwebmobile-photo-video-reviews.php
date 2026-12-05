@@ -4,7 +4,7 @@
  * Plugin Name: HDWebmobile Photo & Video Reviews
  * Plugin URI: https://hdwebmobile.com/plugins/hdwebmobile-photo-video-reviews/
  * Description: Let customers attach photos and short videos to their WooCommerce product reviews. Uploads are only ever processed as part of a real, nonce-verified review submission -- never a standalone always-open upload endpoint.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: htrxuan - Han Tran
  * Author URI: https://hdwebmobile.com/
  * License: GPLv2 or later
@@ -13,7 +13,7 @@
  * Domain Path: /languages
  * Requires Plugins: woocommerce
  * Requires PHP: 7.4
- * Requires at least: 6.9
+ * Requires at least: 6.4
  */
 
 namespace htrxuan\hdpvr;
@@ -22,7 +22,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('HDPVR_VERSION', '1.0.0');
+define('HDPVR_VERSION', '1.0.1');
 define('HDPVR_PLUGIN_FILE', __FILE__);
 define('HDPVR_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('HDPVR_PLUGIN_URL', plugin_dir_url(__FILE__));
@@ -34,6 +34,7 @@ register_activation_hook(__FILE__, array(HDPVR_Activator::class, 'activate'));
 add_action('before_woocommerce_init', function () {
     if (class_exists('\Automattic\WooCommerce\Utilities\FeaturesUtil')) {
         \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility('custom_order_tables', HDPVR_PLUGIN_FILE, true);
+        \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility('cart_checkout_blocks', HDPVR_PLUGIN_FILE, true);
     }
 });
 
